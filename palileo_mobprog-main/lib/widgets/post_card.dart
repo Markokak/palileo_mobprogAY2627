@@ -3,9 +3,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../constants.dart';
 import 'custom_text.dart';
+import 'image_source.dart';
 
-class NewsFeedCard extends StatelessWidget {
-  const NewsFeedCard({
+class PostCard extends StatelessWidget {
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
@@ -61,13 +62,12 @@ class NewsFeedCard extends StatelessWidget {
       child: profileImageUrl == null || profileImageUrl.isEmpty
           ? _buildAvatarFallback()
           : ClipOval(
-              child: Image.asset(
-                profileImageUrl,
+              child: ImageSource(
+                source: profileImageUrl,
                 width: avatarSize,
                 height: avatarSize,
                 fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) =>
-                    _buildAvatarFallback(),
+                fallback: _buildAvatarFallback(),
               ),
             ),
     );
@@ -131,12 +131,11 @@ class NewsFeedCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(ScreenUtil().setSp(8)),
         child: postImageUrl == null || postImageUrl.isEmpty
             ? _buildImagePlaceholder()
-            : Image.asset(
-                postImageUrl,
+            : ImageSource(
+                source: postImageUrl,
                 width: double.infinity,
                 fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) =>
-                    _buildImagePlaceholder(),
+                fallback: _buildImagePlaceholder(),
               ),
       ),
     );

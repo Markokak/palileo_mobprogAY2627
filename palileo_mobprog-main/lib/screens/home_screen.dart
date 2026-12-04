@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../screens/newsfeed_screen.dart';
 import 'notification_screen.dart';
+import 'profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -15,9 +16,13 @@ class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
 
-  static const List<String> _titles = ['Kwentuhan', 'Notifications'];
+  static const List<String> _titles = ['Kwentuhan', 'Notifications', 'Profile'];
 
-  static const List<Widget> _pages = [NewsFeedScreen(), NotificationScreen()];
+  static const List<Widget> _pages = [
+    NewsFeedScreen(),
+    NotificationScreen(),
+    ProfileScreen(),
+  ];
 
   @override
   void dispose() {
@@ -75,7 +80,6 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _onTappedBar(int value) {
-    if (value == 2) return;
     _pageController.animateToPage(
       value,
       duration: const Duration(milliseconds: 220),

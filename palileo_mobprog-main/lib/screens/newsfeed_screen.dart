@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../widgets/newsfeed_card.dart';
+import '../widgets/post_card.dart';
 
 class NewsFeedScreen extends StatelessWidget {
   const NewsFeedScreen({super.key});
@@ -11,7 +11,7 @@ class NewsFeedScreen extends StatelessWidget {
       itemCount: _posts.length,
       itemBuilder: (context, index) {
         final post = _posts[index];
-        return NewsFeedCard(
+        return PostCard(
           userName: post.userName,
           postContent: post.content,
           numOfLikes: post.likes,
@@ -40,7 +40,7 @@ const List<_Post> _posts = [
     date: 'November 25, 2026',
     hasImage: true,
     imageUrl: 'assets/images/otw.jpg',
-    avatarUrl: 'assets/images/leni.jpg',
+    avatarUrl: 'https://picsum.photos/id/1027/200/200',
   ),
   _Post(
     userName: 'JB Hipolito',
@@ -81,7 +81,7 @@ const List<_Post> _posts = [
     content: 'What is everyone listening to today?',
     likes: 98,
     date: 'November 20, 2026',
-    avatarUrl: 'assets/images/sev.jpg',
+    avatarUrl: '',
   ),
   _Post(
     userName: 'Ron Jacob',
@@ -89,7 +89,7 @@ const List<_Post> _posts = [
     likes: 302,
     date: 'November 19, 2026',
     hasImage: true,
-    imageUrl: 'assets/images/otw.jpg',
+    imageUrl: 'https://picsum.photos/id/237/600/400',
     avatarUrl: 'assets/images/jacob.jpg',
   ),
   _Post(

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../constants.dart';
-import '../widgets/notification.dart' as notif;
+import '../widgets/custom_info.dart' as notif;
 
 class NotificationScreen extends StatelessWidget {
   const NotificationScreen({super.key});
@@ -12,10 +12,11 @@ class NotificationScreen extends StatelessWidget {
       itemCount: _notifications.length,
       itemBuilder: (context, index) {
         final notification = _notifications[index];
-        return notif.Notification(
+        return notif.CustomInformation(
           name: notification.name,
           post: notification.post,
           description: notification.description,
+          imageUrl: notification.imageUrl,
         );
       },
       separatorBuilder: (context, index) =>
@@ -29,11 +30,13 @@ const List<_NotificationData> _notifications = [
     name: 'JB Hipolito',
     post: 'A little progress every day adds up to big results.',
     description: 'shared a post',
+    imageUrl: 'assets/images/hipolito.jpg',
   ),
   _NotificationData(
     name: 'Ralph Amarillo',
     post: 'Isang masayang araw kasama ang komunidad.',
     description: 'liked your post',
+    imageUrl: 'https://picsum.photos/id/1005/200/200',
   ),
   _NotificationData(
     name: 'Ethan Leigh Dela Torre',
@@ -44,6 +47,7 @@ const List<_NotificationData> _notifications = [
     name: 'JP De Jesus',
     post: 'Salamat sa lahat ng patuloy na nakikiisa.',
     description: 'shared a post',
+    imageUrl: 'assets/images/de jesus.jpg',
   ),
   _NotificationData(
     name: 'Jesper Sev',
@@ -69,6 +73,7 @@ const List<_NotificationData> _notifications = [
     name: 'Leni Robredo',
     post: 'OTW para iligtas ang mundo',
     description: 'commented on your post',
+    imageUrl: 'assets/images/leni.jpg',
   ),
   _NotificationData(
     name: 'Mark Aeron Palileo',
@@ -132,9 +137,11 @@ class _NotificationData {
     required this.name,
     required this.post,
     required this.description,
+    this.imageUrl,
   });
 
   final String name;
   final String post;
   final String description;
+  final String? imageUrl;
 }
