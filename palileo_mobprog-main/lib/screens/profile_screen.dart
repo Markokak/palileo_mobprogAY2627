@@ -49,8 +49,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       children: [
                         const CircleAvatar(
                           radius: 50,
-                          backgroundImage: NetworkImage(
-                            'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
+                          backgroundImage: AssetImage(
+                            'assets/images/markprofile.jpg',
                           ),
                         ),
                         Positioned(
@@ -185,7 +185,7 @@ Widget _posts() {
         postContent: 'Kamusta',
         numOfLikes: 100,
         date: 'October 11',
-        avatarUrl: 'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
+        avatarUrl: 'assets/images/markprofile.jpg',
       ),
       PostCard(
         userName: 'Mark Aeron Palileo',
@@ -193,7 +193,7 @@ Widget _posts() {
         numOfLikes: 100,
         date: 'October 11',
         imageUrl: 'https://picsum.photos/id/237/600/400',
-        avatarUrl: 'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
+        avatarUrl: 'assets/images/markprofile.jpg',
       ),
       PostCard(
         userName: 'Mark Aeron Palileo',
@@ -201,7 +201,7 @@ Widget _posts() {
         numOfLikes: 100,
         date: 'October 11',
         imageUrl: 'assets/images/owl.jpg',
-        avatarUrl: 'assets/images/owl.jpg',
+        avatarUrl: 'assets/images/markprofile.jpg',
       ),
     ],
   );
@@ -215,16 +215,8 @@ Widget _about() {
         post: 'National University',
         description: '2024-2028',
       ),
-      CustomInformation(
-        name: 'Relationship',
-        post: 'Single',
-        description: '',
-      ),
-      CustomInformation(
-        name: 'Works',
-        post: 'Cloud Engineer',
-        description: '',
-      ),
+      CustomInformation(name: 'Relationship', post: 'Single', description: ''),
+      CustomInformation(name: 'Works', post: 'Cloud Engineer', description: ''),
     ],
   );
 }
