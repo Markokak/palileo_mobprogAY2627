@@ -8,9 +8,9 @@ class NewsFeedScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
-      itemCount: _posts.length,
+      itemCount: feedPosts.length,
       itemBuilder: (context, index) {
-        final post = _posts[index];
+        final post = feedPosts[index];
         return PostCard(
           userName: post.userName,
           postContent: post.content,
@@ -25,24 +25,24 @@ class NewsFeedScreen extends StatelessWidget {
   }
 }
 
-const List<_Post> _posts = [
-  _Post(
+const List<FeedPost> feedPosts = [
+  FeedPost(
     userName: 'Mark Aeron Palileo',
     content: 'HI GUYSSSS',
     likes: 347,
     date: 'November 26, 2026',
     avatarUrl: 'assets/images/markprofile.jpg',
   ),
-  _Post(
+  FeedPost(
     userName: 'Leni Robredo',
     content: 'OTW para iligtas ang mundo',
     likes: 450,
     date: 'November 25, 2026',
     hasImage: true,
     imageUrl: 'assets/images/otw.jpg',
-    avatarUrl: 'https://picsum.photos/id/1027/200/200',
+    avatarUrl: 'assets/images/leni.jpg',
   ),
-  _Post(
+  FeedPost(
     userName: 'JB Hipolito',
     content: 'A little progress every day adds up to big results.',
     likes: 128,
@@ -51,7 +51,7 @@ const List<_Post> _posts = [
     imageUrl: 'assets/images/otw.jpg',
     avatarUrl: 'assets/images/hipolito.jpg',
   ),
-  _Post(
+  FeedPost(
     userName: 'Ralph Amarillo',
     content: 'Isang masayang araw kasama ang komunidad.',
     likes: 276,
@@ -60,14 +60,14 @@ const List<_Post> _posts = [
     imageUrl: 'assets/images/owl.jpg',
     avatarUrl: 'assets/images/amarillo.jpg',
   ),
-  _Post(
+  FeedPost(
     userName: 'Ethan Leigh Dela Torre',
     content: 'Taking a break and enjoying the little things.',
     likes: 89,
     date: 'November 22, 2026',
     avatarUrl: 'assets/images/dela torre.jpg',
   ),
-  _Post(
+  FeedPost(
     userName: 'JP De Jesus',
     content: 'Salamat sa lahat ng patuloy na nakikiisa.',
     likes: 612,
@@ -76,14 +76,14 @@ const List<_Post> _posts = [
     imageUrl: 'assets/images/markpost.png',
     avatarUrl: 'assets/images/de jesus.jpg',
   ),
-  _Post(
+  FeedPost(
     userName: 'Jesper Sev',
     content: 'What is everyone listening to today?',
     likes: 98,
     date: 'November 20, 2026',
     avatarUrl: '',
   ),
-  _Post(
+  FeedPost(
     userName: 'Ron Jacob',
     content: 'Small acts of kindness make a big difference.',
     likes: 302,
@@ -92,7 +92,7 @@ const List<_Post> _posts = [
     imageUrl: 'https://picsum.photos/id/237/600/400',
     avatarUrl: 'assets/images/jacob.jpg',
   ),
-  _Post(
+  FeedPost(
     userName: 'Marky',
     content: 'Throwback to one of my favorite moments.',
     likes: 174,
@@ -101,7 +101,7 @@ const List<_Post> _posts = [
     imageUrl: 'assets/images/markpost.png',
     avatarUrl: 'assets/images/marky.jpg',
   ),
-  _Post(
+  FeedPost(
     userName: 'Hallee Ancheta',
     content: 'Keep showing up for one another.',
     likes: 521,
@@ -110,8 +110,8 @@ const List<_Post> _posts = [
   ),
 ];
 
-class _Post {
-  const _Post({
+class FeedPost {
+  const FeedPost({
     required this.userName,
     required this.content,
     required this.likes,

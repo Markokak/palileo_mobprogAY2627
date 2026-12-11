@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../constants.dart';
 import '../widgets/custom_info.dart' as notif;
+import 'newsfeed_screen.dart';
 
 class NotificationScreen extends StatelessWidget {
   const NotificationScreen({super.key});
@@ -12,11 +13,22 @@ class NotificationScreen extends StatelessWidget {
       itemCount: _notifications.length,
       itemBuilder: (context, index) {
         final notification = _notifications[index];
+        // Find the actual post this notification is about.
+        final matches = feedPosts.where(
+          (p) =>
+              p.userName == notification.name && p.content == notification.post,
+        );
+        final feedPost = matches.isEmpty ? null : matches.first;
         return notif.CustomInformation(
           name: notification.name,
           post: notification.post,
           description: notification.description,
-          imageUrl: notification.imageUrl,
+          profileImageUrl: notification.imageUrl ?? feedPost?.avatarUrl ?? '',
+          date: feedPost?.date ?? 'Just now',
+          numOfLikes: feedPost?.likes ?? 0,
+          imageUrl: (feedPost != null && feedPost.hasImage)
+              ? feedPost.imageUrl ?? ''
+              : '',
         );
       },
       separatorBuilder: (context, index) =>

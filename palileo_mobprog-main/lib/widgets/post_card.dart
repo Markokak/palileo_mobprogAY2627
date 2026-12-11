@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../constants.dart';
+import '../screens/detail_screen.dart';
 import 'custom_text.dart';
-import 'image_source.dart';
+import 'post_action_button.dart';
 
-class PostCard extends StatelessWidget {
+class PostCard extends StatefulWidget {
   const PostCard({
     super.key,
     required this.userName,
@@ -28,6 +29,29 @@ class PostCard extends StatelessWidget {
   final String? avatarUrl;
   final VoidCallback? onLikePressed;
   final VoidCallback? onCommentPressed;
+
+  @override
+  State<PostCard> createState() => _PostCardState();
+}
+
+class _PostCardState extends State<PostCard> {
+  late int numOfLikes = widget.numOfLikes;
+  bool isLiked = false;
+
+  String get userName => widget.userName;
+  String get postContent => widget.postContent;
+  String get date => widget.date;
+  bool get hasImage => widget.hasImage;
+  String? get imageUrl => widget.imageUrl;
+  String? get avatarUrl => widget.avatarUrl;
+
+  void _like() {
+    setState(() {
+      numOfLikes++;
+      isLiked = true;
+    });
+    widget.onLikePressed?.call();
+  }
 
   String get _userInitials {
     final names = userName
@@ -52,6 +76,43 @@ class PostCard extends StatelessWidget {
     );
   }
 
+  Widget _buildImageSource({
+    required String? source,
+    required Widget fallback,
+    double? width,
+    double? height,
+    BoxFit fit = BoxFit.cover,
+  }) {
+    final imagePath = source?.trim() ?? '';
+    if (imagePath.isEmpty) return fallback;
+
+    Widget errorBuilder(
+      BuildContext context,
+      Object error,
+      StackTrace? stackTrace,
+    ) {
+      return fallback;
+    }
+
+    if (imagePath.startsWith('http://') || imagePath.startsWith('https://')) {
+      return Image.network(
+        imagePath,
+        width: width,
+        height: height,
+        fit: fit,
+        errorBuilder: errorBuilder,
+      );
+    }
+
+    return Image.asset(
+      imagePath,
+      width: width,
+      height: height,
+      fit: fit,
+      errorBuilder: errorBuilder,
+    );
+  }
+
   Widget _buildAvatar() {
     final profileImageUrl = avatarUrl;
     final avatarSize = ScreenUtil().setWidth(40);
@@ -62,35 +123,13 @@ class PostCard extends StatelessWidget {
       child: profileImageUrl == null || profileImageUrl.isEmpty
           ? _buildAvatarFallback()
           : ClipOval(
-              child: ImageSource(
+              child: _buildImageSource(
                 source: profileImageUrl,
                 width: avatarSize,
                 height: avatarSize,
-                fit: BoxFit.cover,
                 fallback: _buildAvatarFallback(),
               ),
             ),
-    );
-  }
-
-  Widget _buildPostActionButton({
-    required IconData icon,
-    required String label,
-    VoidCallback? onPressed,
-  }) {
-    return ActionChip(
-      onPressed: onPressed,
-      avatar: Icon(icon, size: ScreenUtil().setSp(16), color: FB_PRIMARY),
-      label: Text(label),
-      labelStyle: TextStyle(
-        color: FB_DARK_PRIMARY,
-        fontSize: ScreenUtil().setSp(12),
-      ),
-      backgroundColor: FB_SOFT_PRIMARY,
-      side: const BorderSide(color: FB_LIGHT_PRIMARY),
-      shape: const StadiumBorder(),
-      visualDensity: VisualDensity.compact,
-      padding: EdgeInsets.symmetric(horizontal: ScreenUtil().setWidth(4)),
     );
   }
 
@@ -131,10 +170,9 @@ class PostCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(ScreenUtil().setSp(8)),
         child: postImageUrl == null || postImageUrl.isEmpty
             ? _buildImagePlaceholder()
-            : ImageSource(
+            : _buildImageSource(
                 source: postImageUrl,
                 width: double.infinity,
-                fit: BoxFit.cover,
                 fallback: _buildImagePlaceholder(),
               ),
       ),
@@ -145,106 +183,130 @@ class PostCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       margin: EdgeInsets.all(ScreenUtil().setSp(10)),
-      child: Padding(
-        padding: EdgeInsets.all(ScreenUtil().setSp(10)),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                _buildAvatar(),
-                SizedBox(width: ScreenUtil().setWidth(10)),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CustomText(
-                      text: userName,
-                      fontSize: ScreenUtil().setSp(15),
-                      color: FB_DARKEST,
-                      fontWeight: FontWeight.bold,
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        CustomText(
-                          text: date,
-                          fontSize: ScreenUtil().setSp(12),
-                          color: FB_BLUE_GRAY,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => DetailScreen(
+                userName: userName,
+                postContent: postContent,
+                date: date,
+                numOfLikes: numOfLikes,
+                imageUrl: imageUrl ?? '',
+                profileImageUrl: avatarUrl ?? '',
+                isLiked: isLiked,
+                onLikesChanged: (likes) => setState(() {
+                  numOfLikes = likes;
+                  isLiked = true;
+                }),
+              ),
+            ),
+          );
+        },
+        child: Padding(
+          padding: EdgeInsets.all(ScreenUtil().setSp(10)),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  _buildAvatar(),
+                  SizedBox(width: ScreenUtil().setWidth(10)),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CustomText(
+                        text: userName,
+                        fontSize: ScreenUtil().setSp(15),
+                        color: FB_DARKEST,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          CustomText(
+                            text: date,
+                            fontSize: ScreenUtil().setSp(12),
+                            color: FB_BLUE_GRAY,
+                          ),
+                          SizedBox(width: ScreenUtil().setWidth(3)),
+                          Icon(
+                            Icons.public,
+                            color: FB_LIGHT_PRIMARY,
+                            size: ScreenUtil().setSp(15),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  Spacer(),
+                  Icon(Icons.more_horiz),
+                ],
+              ),
+              SizedBox(height: ScreenUtil().setHeight(5)),
+              CustomText(
+                text: postContent,
+                fontSize: ScreenUtil().setSp(12),
+                color: FB_DARKEST,
+              ),
+              SizedBox(height: ScreenUtil().setHeight(5)),
+              _buildPostImage(),
+              SizedBox(height: ScreenUtil().setHeight(5)),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  PostActionButton(
+                    icon: Icons.thumb_up,
+                    label: numOfLikes.toString(),
+                    isActive: isLiked,
+                    onPressed: _like,
+                  ),
+                  PostActionButton(
+                    icon: Icons.chat_bubble,
+                    label: 'Comment',
+                    onPressed: widget.onCommentPressed,
+                  ),
+                  PostActionButton(icon: Icons.share, label: 'Share'),
+                ],
+              ),
+              Row(
+                children: [
+                  _buildAvatar(),
+                  SizedBox(width: ScreenUtil().setWidth(10)),
+                  Expanded(
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: ScreenUtil().setSp(10),
+                      ),
+                      alignment: Alignment.centerLeft,
+                      height: ScreenUtil().setHeight(36),
+                      decoration: BoxDecoration(
+                        color: FB_SOFT_PRIMARY,
+                        borderRadius: BorderRadius.all(
+                          Radius.circular(ScreenUtil().setSp(18)),
                         ),
-                        SizedBox(width: ScreenUtil().setWidth(3)),
-                        Icon(
-                          Icons.public,
-                          color: FB_LIGHT_PRIMARY,
-                          size: ScreenUtil().setSp(15),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-                Spacer(),
-                Icon(Icons.more_horiz),
-              ],
-            ),
-            SizedBox(height: ScreenUtil().setHeight(5)),
-            CustomText(
-              text: postContent,
-              fontSize: ScreenUtil().setSp(12),
-              color: FB_DARKEST,
-            ),
-            SizedBox(height: ScreenUtil().setHeight(5)),
-            _buildPostImage(),
-            SizedBox(height: ScreenUtil().setHeight(5)),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                _buildPostActionButton(
-                  icon: Icons.thumb_up,
-                  label: numOfLikes.toString(),
-                  onPressed: onLikePressed,
-                ),
-                _buildPostActionButton(
-                  icon: Icons.chat_bubble,
-                  label: 'Comment',
-                  onPressed: onCommentPressed,
-                ),
-                _buildPostActionButton(icon: Icons.share, label: 'Share'),
-              ],
-            ),
-            Row(
-              children: [
-                _buildAvatar(),
-                SizedBox(width: ScreenUtil().setWidth(10)),
-                Expanded(
-                  child: Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: ScreenUtil().setSp(10),
-                    ),
-                    alignment: Alignment.centerLeft,
-                    height: ScreenUtil().setHeight(36),
-                    decoration: BoxDecoration(
-                      color: FB_SOFT_PRIMARY,
-                      borderRadius: BorderRadius.all(
-                        Radius.circular(ScreenUtil().setSp(18)),
+                      ),
+                      child: CustomText(
+                        text: 'Write a comment...',
+                        fontSize: ScreenUtil().setSp(11),
+                        color: FB_BLUE_GRAY,
                       ),
                     ),
-                    child: CustomText(
-                      text: 'Write a comment...',
-                      fontSize: ScreenUtil().setSp(11),
-                      color: FB_BLUE_GRAY,
-                    ),
                   ),
-                ),
-              ],
-            ),
-            SizedBox(height: ScreenUtil().setHeight(10)),
-            CustomText(
-              text: 'View comments',
-              fontSize: ScreenUtil().setSp(12),
-              fontWeight: FontWeight.bold,
-              color: FB_PRIMARY,
-            ),
-          ],
+                ],
+              ),
+              SizedBox(height: ScreenUtil().setHeight(10)),
+              CustomText(
+                text: 'View comments',
+                fontSize: ScreenUtil().setSp(12),
+                fontWeight: FontWeight.bold,
+                color: FB_PRIMARY,
+              ),
+            ],
+          ),
         ),
       ),
     );

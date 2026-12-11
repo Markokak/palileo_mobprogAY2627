@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../widgets/custom_button.dart';
 import '../widgets/custom_info.dart';
 import '../widgets/post_card.dart';
 import '../widgets/custom_text.dart';
@@ -123,18 +122,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                       ],
                     ),
-                    SizedBox(height: ScreenUtil().setHeight(10)),
-                    Row(
-                      children: [
-                        CustomButton(buttonName: 'Follow', onPressed: () {}),
-                        SizedBox(width: ScreenUtil().setWidth(10)),
-                        CustomButton(
-                          buttonName: 'Message',
-                          onPressed: () {},
-                          buttonType: 'outlined',
-                        ),
-                      ],
-                    ),
                   ],
                 ),
               ),
@@ -214,9 +201,26 @@ Widget _about() {
         name: 'Currently Studying',
         post: 'National University',
         description: '2024-2028',
+        date: '',
+        numOfLikes: 0,
+        atProfile: true,
       ),
-      CustomInformation(name: 'Relationship', post: 'Single', description: ''),
-      CustomInformation(name: 'Works', post: 'Cloud Engineer', description: ''),
+      CustomInformation(
+        name: 'Relationship',
+        post: 'Single',
+        description: '',
+        date: '',
+        numOfLikes: 0,
+        atProfile: true,
+      ),
+      CustomInformation(
+        name: 'Works',
+        post: 'Cloud Engineer',
+        description: '',
+        date: '',
+        numOfLikes: 0,
+        atProfile: true,
+      ),
     ],
   );
 }
