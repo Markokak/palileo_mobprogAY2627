@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../widgets/custom_text.dart';
-import '../widgets/post_action_button.dart';
+import '../widgets/post_card.dart';
 
 class DetailScreen extends StatefulWidget {
   final String userName;

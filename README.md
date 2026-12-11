@@ -20,3 +20,6 @@ During the enhancement, I had trouble getting the bottom navigation bar to appea
 
 Laboratory 3: Discussion - 
 I integrated the widgets by importing and reusing `PostCard`, `CustomInformation`, and `CustomButton` in the Profile screen, and connected `ProfileScreen` to the Home screen’s bottom navigation. One challenge was renaming files and classes, which caused errors when references still used the old names. I fixed them by updating the affected imports and references.
+
+Laboratory 4: Discussion - 
+Tapping a notification (CustomInformation) opens the DetailScreen with that post's details and shows the user's profile picture, or a person icon if there is none. A PostCard opens the same DetailScreen when tapped, but its Like button also works directly in the feed, with the count staying the same between the feed and the DetailScreen. One challenge was that the detail page first showed the notification's activity text, like "shared a post", instead of the actual post, so I fixed it to show the real post content.
